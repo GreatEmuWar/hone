@@ -25,13 +25,17 @@ updates:
       python:
         update-types: [ "minor", "patch" ]
 
-  # uv, installed by hash before uv takes over, and Poetry, for the fallback job.
+  # uv, installed by hash before uv takes over. Poetry, for the fallback job, is left out: Dependabot
+  # compiles poetry.txt without --universal, which drops platform markers and packages that Python
+  # 3.12 needs, so the fallback job fails. Update Poetry by hand with the command in poetry.in.
   - package-ecosystem: pip
     directory: /.github/requirements
     schedule:
       interval: weekly
     cooldown:
       default-days: 7
+    ignore:
+      - dependency-name: poetry
     groups:
       build:
         update-types: [ "minor", "patch" ]
